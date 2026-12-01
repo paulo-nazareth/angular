@@ -19,6 +19,7 @@ export class DataFormComponent implements OnInit {
 
   // estados: EstadoBr[];
   estados: Observable<EstadoBr[]>;
+  cargos: any[];
   
   constructor(
     private formBuilder: FormBuilder,
@@ -31,6 +32,8 @@ export class DataFormComponent implements OnInit {
   ngOnInit() {
     // this.dropdowService.getEstadosBr().subscribe(dados => { this.estados = dados; });
     this.estados = this.dropdowService.getEstadosBr();
+
+    this.cargos = this.dropdowService.getCargos();
       
     this.formulario = this.formBuilder.group({
       // nome: [ null, [ Validators.required, Validators.minLength(3), Validators.maxLength(200) ] ],
@@ -44,7 +47,8 @@ export class DataFormComponent implements OnInit {
         bairro: [ null, Validators.required ],
         cidade: [ null, Validators.required ],
         estado: [ null, Validators.required ]
-      })
+      }),
+      cargo: [ null ]
     });
   }
 
@@ -155,6 +159,15 @@ export class DataFormComponent implements OnInit {
 
     /* Exemplo de setValue Exclusivo */
     this.formulario.get('endereco.numero').setValue('0');
+  }
+
+  setarCargo(){
+    const cargo = { nome: 'Dev', nivel: 'Pleno', desc: 'Dev Pleno' };
+    this.formulario.get('cargo').setValue(cargo);
+  }
+
+  compararCargos(obj1, obj2){
+    return obj1 && obj2 ? (obj1.nome === obj2.nome && obj1.nivel === obj2.nivel) : obj1 === obj2;
   }
 
 }
