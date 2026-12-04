@@ -24,7 +24,16 @@ export class DropdownService {
     return [
       { nome: 'Dev', nivel: 'Junior', desc: 'Dev Junior' },
       { nome: 'Dev', nivel: 'Pleno', desc: 'Dev Pleno' },
-      { nome: 'Dev', nivel: 'Senior', desc: 'Dev Senior' },
+      { nome: 'Dev', nivel: 'Senior', desc: 'Dev Senior' }
+    ];
+  }
+
+  getTecnologias(){
+    return [
+      { nome: 'java', desc: 'Java' },
+      { nome: 'javascript', desc: 'JavaScript' },
+      { nome: 'php', desc: 'PHP' },
+      { nome: 'ruby', desc: 'Ruby' }
     ];
   }
 }

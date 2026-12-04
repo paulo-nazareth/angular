@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { map } from 'rxjs/operators';
 import { DropdownService } from 'app/shared/services/dropdown.service';
 import { EstadoBr } from 'app/shared/models/estado-br';
@@ -20,6 +20,7 @@ export class DataFormComponent implements OnInit {
   // estados: EstadoBr[];
   estados: Observable<EstadoBr[]>;
   cargos: any[];
+  tecnologias: any[];
   
   constructor(
     private formBuilder: FormBuilder,
@@ -34,6 +35,8 @@ export class DataFormComponent implements OnInit {
     this.estados = this.dropdowService.getEstadosBr();
 
     this.cargos = this.dropdowService.getCargos();
+
+    this.tecnologias = this.dropdowService.getTecnologias();
       
     this.formulario = this.formBuilder.group({
       // nome: [ null, [ Validators.required, Validators.minLength(3), Validators.maxLength(200) ] ],
@@ -48,7 +51,8 @@ export class DataFormComponent implements OnInit {
         cidade: [ null, Validators.required ],
         estado: [ null, Validators.required ]
       }),
-      cargo: [ null ]
+      cargo: [ null ],
+      tecnologias: [ null ]
     });
   }
 
@@ -170,4 +174,7 @@ export class DataFormComponent implements OnInit {
     return obj1 && obj2 ? (obj1.nome === obj2.nome && obj1.nivel === obj2.nivel) : obj1 === obj2;
   }
 
+  setarTecnologias(){
+    this.formulario.get('tecnologias').setValue(['java', 'javascript', 'php']);
+  }
 }
