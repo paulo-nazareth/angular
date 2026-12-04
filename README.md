@@ -266,8 +266,8 @@ Para visualizar a lista de aulas do tópico e ter acesso aos links, clique sobre
 * [101 - Formulários: Serviço de Consulta CEP + provideIn](angular_v6/hands-on/101_formularios-reativo-consulta-cep/README.md)
 * [102 - Formulários Reativos: Combobox Simples (select)](angular_v6/hands-on/102_formularios-reativo-combobox-select/README.md)
 * [103 - Formulários Reativos: Combobox com Objeto (ngValue e compareWith)](angular_v6/hands-on/103_formularios-reativo-combobox-objeto/README.md)
-* 104 - Formulários Reativos: Combobox Múltiplo (Select Multiple)
-* 105 - Formulários Reativos: Radio Button (Botão do tipo Rádio)
+* [104 - Formulários Reativos: Combobox Múltiplo (Select Multiple)](angular_v6/hands-on/104_formularios-reativo-combobox-multiplo/README.md)
+* [105 - Formulários Reativos: Radio Button (Botão do tipo Rádio)](angular_v6/hands-on/105_formularios-reativo-radio-button/README.md)
 * 106 - Formulários Reativos: Checkbox Toggle
 * 107 - Formulários Reativos: FormArray: Checkboxes Dinâmicos
 * 108 - Formulários Reativos: Validação Customizada (FormArray Checkboxes)

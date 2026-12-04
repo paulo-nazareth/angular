@@ -21,6 +21,7 @@ export class DataFormComponent implements OnInit {
   estados: Observable<EstadoBr[]>;
   cargos: any[];
   tecnologias: any[];
+  newsletterOp: any[];
   
   constructor(
     private formBuilder: FormBuilder,
@@ -37,6 +38,8 @@ export class DataFormComponent implements OnInit {
     this.cargos = this.dropdowService.getCargos();
 
     this.tecnologias = this.dropdowService.getTecnologias();
+
+    this.newsletterOp = this.dropdowService.getNewsletter();
       
     this.formulario = this.formBuilder.group({
       // nome: [ null, [ Validators.required, Validators.minLength(3), Validators.maxLength(200) ] ],
@@ -52,7 +55,8 @@ export class DataFormComponent implements OnInit {
         estado: [ null, Validators.required ]
       }),
       cargo: [ null ],
-      tecnologias: [ null ]
+      tecnologias: [ null ],
+      newsletter: [ 's' ]
     });
   }
 
