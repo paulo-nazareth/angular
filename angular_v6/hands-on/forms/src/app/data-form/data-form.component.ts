@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { map } from 'rxjs/operators';
 import { DropdownService } from 'app/shared/services/dropdown.service';
 import { EstadoBr } from 'app/shared/models/estado-br';
@@ -22,6 +22,7 @@ export class DataFormComponent implements OnInit {
   cargos: any[];
   tecnologias: any[];
   newsletterOp: any[];
+  frameworks: any[] = ['Angular', 'React', 'Vue', 'Sencha'];
   
   constructor(
     private formBuilder: FormBuilder,
@@ -57,18 +58,40 @@ export class DataFormComponent implements OnInit {
       cargo: [ null ],
       tecnologias: [ null ],
       newsletter: [ 's' ],
-      termos: [ null, Validators.requiredTrue ]
+      termos: [ null, Validators.requiredTrue /*Validators.pattern('true')*/ ],
+      frameworks: this.buildFrameworks()
     });
+  }
+
+  buildFrameworks(){
+    const values = this.frameworks.map(v => new FormControl(false));
+    return this.formBuilder.array(values);
+    // return [
+    //   new FormControl(false),
+    //   new FormControl(false),
+    //   new FormControl(false),
+    //   new FormControl(false)
+    // ];
   }
 
   onSubmit(){
     console.log(this.formulario);
+    
+    let valueSubmit = Object.assign({}, this.formulario.value);
+    
+    valueSubmit = Object.assign(valueSubmit, {
+      frameworks: valueSubmit.frameworks
+      .map((v, i) => v ? this.frameworks[i] : null)
+      .filter(v => v != null)
+    });
+    
+    console.log(valueSubmit);
 
     if(this.formulario.valid){
       this.http
           .post(
             'https://httpbin.org/post', 
-            JSON.stringify(this.formulario.value)
+            JSON.stringify(valueSubmit)
           )
           .pipe(map(res => res))
           .subscribe(

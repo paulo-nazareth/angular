@@ -269,7 +269,7 @@ Para visualizar a lista de aulas do tópico e ter acesso aos links, clique sobre
 * [104 - Formulários Reativos: Combobox Múltiplo (Select Multiple)](angular_v6/hands-on/104_formularios-reativo-combobox-multiplo/README.md)
 * [105 - Formulários Reativos: Radio Button (Botão do tipo Rádio)](angular_v6/hands-on/105_formularios-reativo-radio-button/README.md)
 * [106 - Formulários Reativos: Checkbox Toggle](angular_v6/hands-on/106_formularios-reativo-checkbox-toggle/README.md)
-* 107 - Formulários Reativos: FormArray: Checkboxes Dinâmicos
+* [107 - Formulários Reativos: FormArray: Checkboxes Dinâmicos](angular_v6/hands-on/107_formularios-reativo-formarray-checkbox-dinamico/README.md)
 * 108 - Formulários Reativos: Validação Customizada (FormArray Checkboxes)
 * 109 - Formulários Reativos: Validação Customizada (CEP)
 * 110 - Formulários Reativos: Validação Entre Dois Campos (Confirmar email)
