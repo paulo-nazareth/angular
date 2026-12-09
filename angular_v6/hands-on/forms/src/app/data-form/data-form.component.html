@@ -31,7 +31,9 @@
         <input type="text" class="form-control" id="cep" formControlName="cep" (blur)="consultaCEP()">
         <!-- <app-campo-control-erro [mostrarErro]="formulario.get('endereco.cep').valid" msgErro="CEP é obrigatório."></app-campo-control-erro> -->
         <!-- <app-campo-control-erro [mostrarErro]="formulario.controls['endereco'].controls['cep'].valid" msgErro="CEP é obrigatório."></app-campo-control-erro> -->
-        <app-campo-control-erro [mostrarErro]="verificaValidTouched('endereco.cep')" msgErro="CEP é obrigatório."></app-campo-control-erro>
+        <!-- <app-campo-control-erro [mostrarErro]="verificaValidTouched('endereco.cep')" msgErro="CEP é obrigatório."></app-campo-control-erro> -->
+        <app-campo-control-erro [mostrarErro]="verificaRequired('endereco.cep')" msgErro="CEP é obrigatório."></app-campo-control-erro>
+        <app-campo-control-erro [mostrarErro]="formulario.get('endereco.cep').hasError('cepInvalido')" msgErro="CEP inválido."></app-campo-control-erro>
       </div>
   
       <div class="col-md-3" [ngClass]="aplicaCssErro('endereco.numero')">
@@ -82,14 +84,14 @@
 
   <div class="form-group">
     <div class="col-md-4" [ngClass]="aplicaCssErro('cargo')">
-      <label for="estado" class="control-label">Cargo</label>
+      <label for="cargo" class="control-label">Cargo</label>
       <select class="form-control" id="cargo" formControlName="cargo" [compareWith]="compararCargos">
         <option *ngFor="let cargo of cargos" [ngValue]="cargo">{{ cargo.desc }}</option>
-      </select>  
+      </select>
     </div>
-    <div class="col-md-4" [ngClass]="aplicaCssErro('tecnologias')">
-      <label for="estado" class="control-label">Tecnologias</label>
-      <select multiple class="form-control" id="tecnologias" formControlName="tecnologias" [compareWith]="compararTecnologias">
+    <div class="col-md-4">
+      <label for="tecnologias" class="control-label">Tecnologias</label>
+      <select multiple class="form-control" id="tecnologias" formControlName="tecnologias">
         <option *ngFor="let tecnologia of tecnologias" [value]="tecnologia.nome">{{ tecnologia.desc }}</option>
       </select>  
     </div>

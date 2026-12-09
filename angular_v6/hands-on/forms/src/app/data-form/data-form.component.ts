@@ -48,7 +48,7 @@ export class DataFormComponent implements OnInit {
       nome: [ null, Validators.required ],
       email: [ null, [ Validators.required, Validators.email ]], // Na versão 2, não possui o Validators.email, por isto a validação foi realizada através de uma expressão regular (pattern)
       endereco: this.formBuilder.group({
-        cep: [ null, Validators.required ],
+        cep: [ null, [ Validators.required, FormValidations.cepValidator ]],
         rua: [ null, Validators.required ],
         numero: [ null, Validators.required ],
         complemento: [ null ],
@@ -155,6 +155,10 @@ export class DataFormComponent implements OnInit {
     return !this.formulario.get(campo).valid && (this.formulario.get(campo).touched || this.formulario.get(campo).dirty);
   }
 
+  verificaRequired(campo: string){
+    return this.formulario.get(campo).hasError('required') && (this.formulario.get(campo).touched || this.formulario.get(campo).dirty);
+  }
+
   // Não funcionou corretamente devido a versão do Angular, na versão dois não possui a validação nativa para email, foi necessário substituir pelo pattern
   verificaEmailInvalido(){
     let campoEmail = this.formulario.get('email');
@@ -186,7 +190,7 @@ export class DataFormComponent implements OnInit {
     // 1. USANDO PATCHVALUE (Recomendado para preenchimentos parciais de API)
     this.formulario.patchValue({
       endereco: {
-        cep: dados.cep,
+        //cep: dados.cep,
         rua: dados.logradouro,
         complemento: dados.complemento,
         bairro: dados.bairro,
