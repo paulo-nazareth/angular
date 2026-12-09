@@ -111,7 +111,7 @@
         <label class="checkbox-inline">
           <input type="checkbox" formControlName="termos"> Aceito os termos.
         </label>
-        <app-campo-control-erro [mostrarErro]="verificaValidTouched('termos')" msgErro="Por favor, aceite os termos."></app-campo-control-erro>    
+        <app-campo-control-erro [mostrarErro]="verificaValidTouched('termos')" msgErro="Por favor, aceite os termos."></app-campo-control-erro> 
       </div>
     </div>
 
@@ -121,8 +121,9 @@
         <div class="checkbox col-sm-4" formArrayName="frameworks" *ngFor="let item of formulario.get('frameworks').controls; let i = index">
           <label class="checkbox-inline">
             <input type="checkbox" [formControlName]="i"> {{ frameworks[i] }}
-          </label>      
+          </label>
         </div>
+        <app-campo-control-erro [mostrarErro]="!formulario.get('frameworks').valid" msgErro="Por favor, selecione uma das opções."></app-campo-control-erro>
       </div>
     </div>
   </div>
