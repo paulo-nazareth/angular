@@ -21,6 +21,14 @@
       <app-campo-control-erro [mostrarErro]="verificaValidTouched('email')" msgErro="E-mail é obrigatório."></app-campo-control-erro>
       <app-campo-control-erro [mostrarErro]="verificaEmailInvalido()" msgErro="Informe um e-mail válido."></app-campo-control-erro>
     </div>
+    <div class="col-sm-12" [ngClass]="aplicaCssErro('confirmarEmail')">
+      <label for="confirmarEmail" class="control-label">Confirmar E-mail</label>
+    </div>
+    <div class="col-sm-12">
+      <input type="confirmarEmail" id="confirmarEmail" class="form-control" placeholder="nome@email.com" formControlName="confirmarEmail">
+      <app-campo-control-erro [mostrarErro]="verificaValidTouched('confirmarEmail')" msgErro="E-mail é obrigatório."></app-campo-control-erro>
+      <app-campo-control-erro [mostrarErro]="formulario.get('confirmarEmail').hasError('equalsTo')" msgErro="O e-mail informado está diferente."></app-campo-control-erro>
+    </div>
   </div>
 
   <div formGroupName="endereco">
