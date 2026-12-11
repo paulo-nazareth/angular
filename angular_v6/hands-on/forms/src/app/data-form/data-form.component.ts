@@ -8,6 +8,7 @@ import { EstadoBr } from 'app/shared/models/estado-br';
 import { ConsultaCepService } from '../shared/services/consulta-cep.service';
 import { Observable } from 'rxjs';
 import { FormValidations } from '../shared/form-validation';
+import { VerificaEmailService } from './services/verifica-email.service';
 
 @Component({
   selector: 'app-data-form',
@@ -30,10 +31,14 @@ export class DataFormComponent implements OnInit {
     // private http: Http, (Deprecate)
     private http: HttpClient,
     private dropdowService: DropdownService,
-    private cepService: ConsultaCepService
+    private cepService: ConsultaCepService,
+    private verificaEmailService: VerificaEmailService
   ) { }
 
   ngOnInit() {
+    /* Criado para validação */
+    // this.verificaEmailService.verificarEmail('email@email.com').subscribe();
+    
     // this.dropdowService.getEstadosBr().subscribe(dados => { this.estados = dados; });
     this.estados = this.dropdowService.getEstadosBr();
 
@@ -46,7 +51,7 @@ export class DataFormComponent implements OnInit {
     this.formulario = this.formBuilder.group({
       // nome: [ null, [ Validators.required, Validators.minLength(3), Validators.maxLength(200) ] ],
       nome: [ null, Validators.required ],
-      email: [ null, [ Validators.required, Validators.email ]], // Na versão 2, não possui o Validators.email, por isto a validação foi realizada através de uma expressão regular (pattern)
+      email: [ null, [ Validators.required, Validators.email ], [ this.validarEmail.bind(this) ] ], // Na versão 2, não possui o Validators.email, por isto a validação foi realizada através de uma expressão regular (pattern)
       confirmarEmail: [ null, [ FormValidations.equalsTo('email'), Validators.required ]], 
       endereco: this.formBuilder.group({
         cep: [ null, [ Validators.required, FormValidations.cepValidator ]],
@@ -231,5 +236,12 @@ export class DataFormComponent implements OnInit {
 
   setarTecnologias(){
     this.formulario.get('tecnologias').setValue(['java', 'javascript', 'php']);
+  }
+
+  validarEmail(formControl: FormControl) {
+
+    return this.verificaEmailService.verificarEmail(formControl.value)
+      .pipe(map( emailExiste => emailExiste ? { emailInvalido : true } : null));
+
   }
 }

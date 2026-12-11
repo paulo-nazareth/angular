@@ -18,8 +18,11 @@
     </div>
     <div class="col-sm-12">
       <input type="email" id="email" class="form-control" placeholder="nome@email.com" formControlName="email">
-      <app-campo-control-erro [mostrarErro]="verificaValidTouched('email')" msgErro="E-mail é obrigatório."></app-campo-control-erro>
+      <app-campo-control-erro [mostrarErro]="formulario.get('email').hasError('emailInvalido')" msgErro="E-mail já cadastrado!..."></app-campo-control-erro>
+      <app-campo-control-erro [mostrarErro]="verificaValidTouched('email')" msgErro="E-mail válido é obrigatório."></app-campo-control-erro>
       <app-campo-control-erro [mostrarErro]="verificaEmailInvalido()" msgErro="Informe um e-mail válido."></app-campo-control-erro>
+      <app-campo-control-erro [mostrarErro]="formulario.get('email').status === 'PENDING'" msgErro="Validando e-mail..."></app-campo-control-erro>
+      <app-campo-control-erro [mostrarErro]="formulario.get('email').status === 'VALID'" msgErro="E-mail valido..."></app-campo-control-erro>
     </div>
     <div class="col-sm-12" [ngClass]="aplicaCssErro('confirmarEmail')">
       <label for="confirmarEmail" class="control-label">Confirmar E-mail</label>
