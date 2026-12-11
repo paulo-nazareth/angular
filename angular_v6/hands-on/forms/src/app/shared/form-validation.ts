@@ -50,4 +50,14 @@ export class FormValidations {
       }
       return validator;
     }
+
+    static getErrorMsg(fieldName: string, validatorName: string, validatorValue?: any) {
+      const config: { [key: string]: string } = {
+        'required': `${fieldName} é obrigatório.`,
+        'minlength': `${fieldName} precisa de no mínimo ${validatorValue.requiredLength} caracteres.`,
+        'maxlength': `${fieldName} precisa de no máximo ${validatorValue.requiredLength} caracteres.`,
+        'cepInvalido': `CEP inválido.`
+      };
+      return config[validatorName] || null;
+    }
 }

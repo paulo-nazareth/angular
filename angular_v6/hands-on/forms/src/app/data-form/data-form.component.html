@@ -5,10 +5,11 @@
     </div>
     <div class="col-sm-12">
       <input type="text" id="nome" class="form-control" placeholder="Nome" formControlName="nome">
-      <app-campo-control-erro [mostrarErro]="verificaValidTouched('nome')" msgErro="Nome é obrigatório."></app-campo-control-erro>
+      <!-- <app-campo-control-erro [mostrarErro]="verificaValidTouched('nome')" msgErro="Nome é obrigatório."></app-campo-control-erro> -->
       <!-- Se não tiver a lógica dentro do componente é possível obter as informações diretas dos controles do formulario -->
       <!-- <app-campo-control-erro [mostrarErro]="!formulario.controls['nome'].valid && formulario.controls['nome'].touched" msgErro="Nome é obrigatório."></app-campo-control-erro> -->
       <!-- <app-campo-control-erro [mostrarErro]="!formulario.get('nome').valid && formulario.get('nome').touched" msgErro="Nome é obrigatório."></app-campo-control-erro> -->
+      <app-error-msg [control]="formulario.get('nome')" label="Nome"></app-error-msg>
     </div>
   </div>
   

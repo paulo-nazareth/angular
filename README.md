@@ -274,7 +274,7 @@ Para visualizar a lista de aulas do tópico e ter acesso aos links, clique sobre
 * [109 - Formulários Reativos: Validação Customizada (CEP)](angular_v6/hands-on/109_formularios-reativo-validacao-customizada-cep/README.md)
 * [110 - Formulários Reativos: Validação Entre Dois Campos (Confirmar email)](angular_v6/hands-on/110_formularios-reativo-validar-dois-campos/README.md)
 * [111 - Formulários Reativos: Validação Assíncrona](angular_v6/hands-on/111_formularios-reativo-validacao-assincrona/README.md)
-* 112 - Formulários Reativos: Serviço de Mensagens de Erros
+* [112 - Formulários Reativos: Serviço de Mensagens de Erros](angular_v6/hands-on/112_formularios-reativo-servico-mensagens/README.md)
 * 113 - Formulários Reativos: Reagindo à Mudanças Reativamente
 * 114 - Formulários Reativos: Campo input Customizado (ControlValueAcessor)
 * 115 - Formulários Reativos: Classe Base para Forms (Herança no Angular)
