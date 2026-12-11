@@ -2,11 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { map } from 'rxjs/operators';
+import { distinctUntilChanged, map, switchMap, tap } from 'rxjs/operators';
 import { DropdownService } from 'app/shared/services/dropdown.service';
 import { EstadoBr } from 'app/shared/models/estado-br';
 import { ConsultaCepService } from '../shared/services/consulta-cep.service';
-import { Observable } from 'rxjs';
+import { empty, Observable } from 'rxjs';
 import { FormValidations } from '../shared/form-validation';
 import { VerificaEmailService } from './services/verifica-email.service';
 
@@ -68,6 +68,30 @@ export class DataFormComponent implements OnInit {
       termos: [ null, Validators.requiredTrue /*Validators.pattern('true')*/ ],
       frameworks: this.buildFrameworks()
     });
+
+    // this.formulario.get('endereco.cep').valueChanges
+    //       .subscribe(value => console.log('Valor do CEP: ', value));
+
+    // this.formulario.get('endereco.cep').statusChanges
+    //       .pipe(
+    //         distinctUntilChanged(),
+    //         tap(value => console.log('Valor do CEP: ', value))
+    //       )
+    //       .subscribe(status => {
+    //         this.cepService.consultaCEP(this.formulario.get('endereco.cep').value)
+    //               .subscribe(dados => this.popularDadosForm(dados));
+    //       });
+
+    /* Substituir o onBlur consultarCEP() */
+    this.formulario.get('endereco.cep').statusChanges
+          .pipe(
+            distinctUntilChanged(),
+            tap(value => console.log('Valor do CEP: ', value)),
+            switchMap(
+              status => status === 'VALID' ? this.cepService.consultaCEP(this.formulario.get('endereco.cep').value) : empty()
+            )
+          )
+          .subscribe(dados => dados ? this.popularDadosForm(dados) : {});
   }
 
   buildFrameworks(){
@@ -181,15 +205,15 @@ export class DataFormComponent implements OnInit {
     }
   }
 
-  consultaCEP(){
-    var cepControl = this.formulario.get('endereco.cep');
-    var cep = cepControl ? cepControl.value : ''.replace(/\D/g, '');
-    // Verifica se campo cep possui valor informado.
-    if (cep != null && cep !== "") {
-      this.cepService.consultaCEP(cep)
-        .subscribe(dados => this.popularDadosForm(dados));
-    }
-  }
+  // consultaCEP(){
+  //   var cepControl = this.formulario.get('endereco.cep');
+  //   var cep = cepControl ? cepControl.value : ''.replace(/\D/g, '');
+  //   // Verifica se campo cep possui valor informado.
+  //   if (cep != null && cep !== "") {
+  //     this.cepService.consultaCEP(cep)
+  //       .subscribe(dados => this.popularDadosForm(dados));
+  //   }
+  // }
 
   popularDadosForm(dados: any){
     console.log();
